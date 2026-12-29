@@ -1,0 +1,4 @@
+dist/
+*.save
+*.forge
+backups/
