@@ -1,0 +1,23 @@
+# Pushing a version tag builds the program, runs the tests and publishes the exe in Releases.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        shell: cmd
+        run: call build.cmd
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME dist/Ac3SaveDlcDisabler.exe --verify-tag --title $env:GITHUB_REF_NAME --notes "Download Ac3SaveDlcDisabler.exe and run it. See the README for usage."
